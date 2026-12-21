@@ -5,8 +5,16 @@ import { business, chef, website, services as serviceSchema, webpage } from "./s
 
 const base = (L) => [business(L), chef(L), website()];
 
-function pageHead(L, { eyebrow, title, lead }) {
-  return `<header class="page-head">
+// Muted, looping background video, faded over Verde Noite (see .has-video in site.css)
+function bgVideo(name) {
+  return `<video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="/video/${name}.webp" aria-hidden="true" tabindex="-1">
+    <source src="/video/${name}.mp4" type="video/mp4">
+  </video>`;
+}
+
+function pageHead(L, { eyebrow, title, lead, video }) {
+  return `<header class="page-head${video ? " has-video" : ""}">
+  ${video ? bgVideo(video) : ""}
   <div class="wrap narrow">
     ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
     <h1 class="display-l">${title}</h1>
@@ -62,7 +70,8 @@ function steps(L) {
 
 function towns(L) {
   const t = tr(L);
-  return `<section class="section towns-section" aria-labelledby="towns-title">
+  return `<section class="section towns-section has-video" aria-labelledby="towns-title">
+  ${bgVideo("avental-da-jaque")}
   <div class="wrap narrow center">
     <p class="eyebrow">${t("Onde cozinho", "Where I cook")}</p>
     <h2 id="towns-title" class="display-m">${t("Em todo o Algarve", "Across the Algarve")}</h2>
@@ -178,9 +187,7 @@ function home(L) {
 </section>
 
 <section class="statement has-video">
-  <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="/video/maos-da-jaque.webp" aria-hidden="true" tabindex="-1">
-    <source src="/video/maos-da-jaque.mp4" type="video/mp4">
-  </video>
+  ${bgVideo("maos-da-jaque")}
   <div class="wrap narrow center">
     <p class="display-m">${t(
       "Não é um restaurante. É uma chef que vem até à sua mesa, cozinha na sua cozinha, emprata na sua sala de jantar e não deixa nada para trás a não ser a própria noite.",
@@ -201,7 +208,7 @@ function home(L) {
 
 <section class="section split" aria-labelledby="about-title">
   <div class="wrap split-grid">
-    <div class="split-media">${img("chef-jaquelina-avental", t("A Chefe Jaquelina de avental verde-escuro", "Chef Jaquelina in a dark green apron"), { sizes: "(min-width: 900px) 40vw, 100vw" })}</div>
+    <div class="split-media">${img("chef-jaquelina-batedor", t("A Chefe Jaquelina, de dólmã branca, com um batedor de varas", "Chef Jaquelina in a white chef's jacket, holding a whisk"), { sizes: "(min-width: 900px) 40vw, 100vw" })}</div>
     <div class="split-text">
       <p class="eyebrow">${t("Sobre", "About")}</p>
       <h2 id="about-title" class="display-m">${t("Nascida em Cabinda, a cozinhar no Algarve", "Born in Cabinda, cooking on the Algarve")}</h2>
@@ -312,6 +319,7 @@ function about(L) {
   const body = `
 ${pageHead(L, {
   eyebrow: t("Sobre", "About"),
+  video: "avental-da-jaque",
   title: t("Chefe Jaquelina, chef privada", "Chef Jaquelina, private chef"),
   lead: t(
     "Chef privada no Algarve, nascida em Angola e formada no Porto, a cozinhar em casas e villas por toda a região.",
@@ -321,7 +329,7 @@ ${pageHead(L, {
 
 <section class="section split light">
   <div class="wrap split-grid">
-    <div class="split-media">${img("chef-jaquelina-retrato", t("Retrato da Chefe Jaquelina, de dólmã branca", "Portrait of Chef Jaquelina in a white chef's jacket"), { sizes: "(min-width: 900px) 45vw, 100vw" })}</div>
+    <div class="split-media">${img("chef-jaquelina-batedor", t("A Chefe Jaquelina, de dólmã branca, com um batedor de varas", "Chef Jaquelina in a white chef's jacket, holding a whisk"), { sizes: "(min-width: 900px) 45vw, 100vw" })}</div>
     <div class="split-text">
       <p class="eyebrow">${t("A minha história", "My story")}</p>
       <h2 class="display-m">${t("Nascida em Cabinda, a cozinhar no Algarve", "Born in Cabinda, cooking on the Algarve")}</h2>
@@ -675,7 +683,7 @@ ${pageHead(L, {
         <div><dt>Instagram</dt><dd><a href="${SITE.instagram}" rel="noopener">${SITE.instagramHandle}</a></dd></div>
         <div><dt>${t("Localização", "Based in")}</dt><dd>${t("Algarve. A pedido, em qualquer ponto de Portugal, incluindo Lisboa.", "The Algarve. On request anywhere in Portugal, including Lisbon.")}</dd></div>
       </dl>
-      ${img("chef-jaquelina-avental", t("A Chefe Jaquelina de avental", "Chef Jaquelina in an apron"), { sizes: "(min-width: 900px) 30vw, 100vw", cls: "aside-img" })}
+      ${img("chef-jaquelina-sorriso", t("A Chefe Jaquelina sorri e estende um batedor de varas", "Chef Jaquelina smiling and holding out a whisk"), { sizes: "(min-width: 900px) 30vw, 100vw", cls: "aside-img" })}
     </aside>
   </div>
 </section>`;
