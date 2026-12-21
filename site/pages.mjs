@@ -17,7 +17,7 @@ function pageHead(L, { eyebrow, title, lead }) {
 
 function reviews(L, limit = 4) {
   const t = tr(L);
-  return `<section class="section reviews" aria-labelledby="reviews-title">
+  return `<section class="section reviews light" aria-labelledby="reviews-title">
   <div class="wrap">
     <div class="section-head center">
       <p class="eyebrow">${t("Avaliações no Google", "Google reviews")}</p>
@@ -47,7 +47,7 @@ function steps(L) {
     [t("A noite", "The evening"), t("Chego com as compras feitas, cozinho e finalizo tudo no local e sirvo como combinámos.", "I arrive with the shopping done, cook and finish everything on site, and serve it the way we agreed.")],
     [t("Depois", "After"), t("A sua cozinha fica limpa e arrumada. Só fica a noite.", "Your kitchen is left clean and organised. All you keep is the evening.")],
   ];
-  return `<section class="section steps-section" aria-labelledby="steps-title">
+  return `<section class="section steps-section light" aria-labelledby="steps-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">${t("Como funciona", "How it works")}</p>
@@ -101,7 +101,7 @@ function menuCards(L, { full = false } = {}) {
 function travessia(L) {
   const t = tr(L);
   const m = TRAVESSIA[L];
-  return `<section class="section dark travessia" id="travessia" aria-labelledby="travessia-title">
+  return `<section class="section light travessia" id="travessia" aria-labelledby="travessia-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">${m.eyebrow}</p>
@@ -120,7 +120,7 @@ function travessia(L) {
       </li>`;
       }).join("")}
     </ol>
-    <p class="center"><a class="btn btn-light" href="${url("contact", L)}">${t("Quero este jantar em minha casa", "I want this dinner at home")}</a></p>
+    <p class="center"><a class="btn" href="${url("contact", L)}">${t("Quero este jantar em minha casa", "I want this dinner at home")}</a></p>
   </div>
 </section>`;
 }
@@ -190,7 +190,7 @@ function home(L) {
   </div>
 </section>
 
-<section class="facts" aria-label="${t("Em resumo", "At a glance")}">
+<section class="facts light" aria-label="${t("Em resumo", "At a glance")}">
   <div class="wrap facts-grid">
     <div><p class="fact-n">7+</p><p>${t("anos em cozinhas profissionais", "years in professional kitchens")}</p></div>
     <div><p class="fact-n">2–20</p><p>${t("convidados por reserva", "guests per booking")}</p></div>
@@ -199,7 +199,7 @@ function home(L) {
   </div>
 </section>
 
-<section class="section split dark" aria-labelledby="about-title">
+<section class="section split" aria-labelledby="about-title">
   <div class="wrap split-grid">
     <div class="split-media">${img("chef-jaquelina-avental", t("A Chefe Jaquelina de avental verde-escuro", "Chef Jaquelina in a dark green apron"), { sizes: "(min-width: 900px) 40vw, 100vw" })}</div>
     <div class="split-text">
@@ -219,7 +219,7 @@ function home(L) {
   </div>
 </section>
 
-<section class="section" aria-labelledby="services-title">
+<section class="section light" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">${t("Serviços", "Services")}</p>
@@ -255,7 +255,7 @@ ${travessia(L)}
 
 <section class="section symbol-section" aria-labelledby="symbol-title">
   <div class="wrap split-grid">
-    <div class="symbol-art"><img src="/brand/simbolo-verde.svg" alt="${t("O símbolo da Jaque's: uma tampa de panela vista de cima com um J", "The Jaque's symbol: a pot lid seen from above with a J")}" width="320" height="320" loading="lazy"></div>
+    <div class="symbol-art"><img src="/brand/simbolo-cal.svg" alt="${t("O símbolo da Jaque's: uma tampa de panela vista de cima com um J", "The Jaque's symbol: a pot lid seen from above with a J")}" width="320" height="320" loading="lazy"></div>
     <div class="split-text">
       <p class="eyebrow">${t("O símbolo", "The symbol")}</p>
       <h2 id="symbol-title" class="display-m">${t("A tampa que fala", "The lid that speaks")}</h2>
@@ -319,7 +319,7 @@ ${pageHead(L, {
   ),
 })}
 
-<section class="section split">
+<section class="section split light">
   <div class="wrap split-grid">
     <div class="split-media">${img("chef-jaquelina-retrato", t("Retrato da Chefe Jaquelina, de dólmã branca", "Portrait of Chef Jaquelina in a white chef's jacket"), { sizes: "(min-width: 900px) 45vw, 100vw" })}</div>
     <div class="split-text">
@@ -354,7 +354,7 @@ ${pageHead(L, {
   </div>
 </section>
 
-<section class="section split reverse">
+<section class="section split reverse light">
   <div class="wrap split-grid">
     <div class="split-media">${img("dish-afrofusion", t("Carne estufada sobre um puré cremoso com um molho escuro", "Slow-braised meat on a creamy purée with a dark sauce"), { sizes: "(min-width: 900px) 45vw, 100vw" })}</div>
     <div class="split-text">
@@ -381,7 +381,7 @@ ${pageHead(L, {
   </div>
 </section>
 
-<section class="section split">
+<section class="section split light">
   <div class="wrap split-grid">
     <div class="split-media">${img("chef-jaquelina-vara", t("A Chefe Jaquelina com uma vara de arames", "Chef Jaquelina holding a whisk"), { sizes: "(min-width: 900px) 40vw, 100vw" })}</div>
     <div class="split-text">
@@ -406,7 +406,7 @@ ${pageHead(L, {
 
 <section class="section symbol-section" aria-labelledby="symbol-title">
   <div class="wrap split-grid">
-    <div class="symbol-art"><img src="/brand/simbolo-verde.svg" alt="${t("O símbolo da Jaque's: uma tampa de panela vista de cima com um J", "The Jaque's symbol: a pot lid seen from above with a J")}" width="320" height="320" loading="lazy"></div>
+    <div class="symbol-art"><img src="/brand/simbolo-cal.svg" alt="${t("O símbolo da Jaque's: uma tampa de panela vista de cima com um J", "The Jaque's symbol: a pot lid seen from above with a J")}" width="320" height="320" loading="lazy"></div>
     <div class="split-text">
       <p class="eyebrow">${t("O símbolo", "The symbol")}</p>
       <h2 id="symbol-title" class="display-m">${t("A tampa que fala", "The lid that speaks")}</h2>
@@ -425,6 +425,7 @@ ${pageHead(L, {
 
 ${reviews(L)}
 ${ctaBand(L, {
+  dark: true,
   title: t("Algumas das melhores memórias começam à volta de uma mesa", "Some of the best memories begin around a table"),
   text: t("Conte-me como imagina a sua noite e eu escrevo o menu para ela.", "Tell me about your evening, and I will write the menu for it."),
 })}`;
@@ -476,7 +477,7 @@ ${pageHead(L, {
   <a href="#included">${t("O que inclui", "What's included")}</a>
 </nav>
 
-<section class="section" id="service" aria-labelledby="service-title">
+<section class="section light" id="service" aria-labelledby="service-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">${t("O serviço", "The service")}</p>
@@ -496,7 +497,7 @@ ${pageHead(L, {
   </div>
 </section>
 
-<section class="section tinted" id="occasion" aria-labelledby="occasion-title">
+<section class="section" id="occasion" aria-labelledby="occasion-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">${t("A ocasião", "The occasion")}</p>
@@ -511,7 +512,7 @@ ${pageHead(L, {
   </div>
 </section>
 
-<section class="section menus-section" id="menus" aria-labelledby="menus-title">
+<section class="section menus-section light" id="menus" aria-labelledby="menus-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">${t("O menu", "The menu")}</p>
@@ -610,14 +611,14 @@ ${pageHead(L, {
   title: t("Antes de reservar", "Before you book"),
   lead: t("Preços, convidados, deslocação, alergias e como funciona uma reserva de chef privado no Algarve.", "Prices, guests, travel, allergies and how booking a private chef in the Algarve works."),
 })}
-<section class="section">
+<section class="section light">
   <div class="wrap narrow">
     <div class="faq">
       ${FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary><h2>${f[L][0]}</h2></summary><p>${f[L][1]}</p></details>`).join("")}
     </div>
   </div>
 </section>
-${ctaBand(L, { title: t("Outra pergunta?", "Another question?"), text: t("Envie-me uma mensagem e eu respondo pessoalmente.", "Send me a message, and I will answer it personally.") })}`;
+${ctaBand(L, { dark: true, title: t("Outra pergunta?", "Another question?"), text: t("Envie-me uma mensagem e eu respondo pessoalmente.", "Send me a message, and I will answer it personally.") })}`;
   const page = webpage(L, "faq", title, description, [[t("Perguntas frequentes", "FAQ"), url("faq", L)]]);
   page.mainEntity = FAQ.map((f) => ({ "@type": "Question", name: f[L][0], acceptedAnswer: { "@type": "Answer", text: f[L][1] } }));
   return { key: "faq", title, description, body, schema: [...base(L), page] };
@@ -645,7 +646,7 @@ ${pageHead(L, {
   title: t("Reservar um chef privado", "Book a private chef"),
   lead: t("Diga-me a data e a ocasião e eu respondo com uma proposta de menu e um orçamento claro.", "Tell me the date and the occasion, and I will come back to you with a menu proposal and a clear quote."),
 })}
-<section class="section">
+<section class="section light">
   <div class="wrap contact-grid">
     <form class="form" method="post" action="/api/request" data-request data-lang="${L}" data-thanks="${url("thanks", L)}" novalidate>
       <input type="hidden" name="lang" value="${L}">
@@ -762,7 +763,7 @@ function location(L, key) {
   );
   const body = `
 ${pageHead(L, { eyebrow: t("Onde cozinho", "Where I cook"), title: t(`Chef privado em ${d.place}`, `Private chef in ${d.place}`), lead: c.lead })}
-<section class="section split">
+<section class="section split light">
   <div class="wrap split-grid">
     <div class="split-media">${img(d.img[0], c.alt[0], { sizes: "(min-width: 900px) 50vw, 100vw" })}</div>
     <div class="split-text">
@@ -814,7 +815,7 @@ function legal(L) {
   const description = t("Informações sobre a entidade responsável por este website.", "Information about the operator of this website.");
   const body = `
 ${pageHead(L, { title: t("Informação legal", "Legal notice"), lead: description })}
-<section class="section prose">
+<section class="section prose light">
   <div class="wrap narrow">
     <h2>${t("Entidade responsável", "Operator")}</h2>
     <p>${t("Jaquelina Nvula, sob a designação Jaque's Private Chef", "Jaquelina Nvula, trading as Jaque's Private Chef")}<br>Rua da Correeira 85, 3 A<br>8200-353 Albufeira, Portugal</p>
@@ -844,7 +845,7 @@ function privacy(L) {
   const description = t("Como são tratados os seus dados pessoais quando visita este website ou envia um pedido.", "How your personal data is handled when you visit this website or send a request.");
   const body = `
 ${pageHead(L, { title: t("Política de privacidade", "Privacy policy"), lead: description })}
-<section class="section prose">
+<section class="section prose light">
   <div class="wrap narrow">
     <h2>${t("Responsável pelo tratamento", "Who is responsible")}</h2>
     <p>${t(
@@ -904,7 +905,7 @@ ${pageHead(L, {
     "Your request has been sent. I will come back to you with a menu proposal and a clear quote. If it is urgent, send me a message on WhatsApp."
   ),
 })}
-<section class="section">
+<section class="section light">
   <div class="wrap narrow">
     <div class="actions"><a class="btn btn-ghost" href="${SITE.whatsapp}" rel="noopener">WhatsApp ${SITE.phone}</a></div>
     <p class="eyebrow small-gap">${t("Enquanto espera", "While you wait")}</p>

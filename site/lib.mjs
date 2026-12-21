@@ -82,11 +82,11 @@ const ICON = {
   whatsapp: `<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`,
 };
 
-export function ctaBand(L, { title, text } = {}) {
+export function ctaBand(L, { title, text, dark = false } = {}) {
   const t = tr(L);
-  return `<section class="cta-band" aria-labelledby="cta-title">
+  return `<section class="cta-band${dark ? "" : " light"}" aria-labelledby="cta-title">
   <div class="wrap narrow center">
-    <img class="cta-symbol" src="/brand/simbolo-verde.svg" alt="" width="64" height="64" loading="lazy">
+    <img class="cta-symbol" src="/brand/simbolo-${dark ? "cal" : "verde"}.svg" alt="" width="64" height="64" loading="lazy">
     <h2 id="cta-title" class="display-m">${title || t("Diga-me a data e a ocasião", "Tell me the date and the occasion")}</h2>
     <p class="lead">${text || t("Eu respondo com uma proposta de menu e um orçamento claro.", "I will come back to you with a menu proposal and a clear quote.")}</p>
     <div class="actions center">
@@ -118,7 +118,7 @@ function header(L, key) {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="${url("home", L)}" aria-label="Jaque's Private Chef, ${t("página inicial", "home")}">
-      <img src="/brand/logo-h-verde.svg" alt="Jaque's Private Chef" width="190" height="83">
+      <img src="/brand/logo-h-cal.svg" alt="Jaque's Private Chef" width="190" height="83">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="${t("Abrir menu", "Open menu")}" data-close="${t("Fechar menu", "Close menu")}" aria-label="${t("Abrir menu", "Open menu")}"><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="${t("Principal", "Main")}">
@@ -137,7 +137,7 @@ function footer(L) {
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="/brand/logo-cal.svg" alt="Jaque's Private Chef" width="170" height="150" loading="lazy">
-      <p class="signature light" lang="pt-PT">Comer é terapia.</p>
+      <p class="signature soft" lang="pt-PT">Comer é terapia.</p>
     </div>
     <div>
       <p class="eyebrow">${t("Contacto", "Contact")}</p>
