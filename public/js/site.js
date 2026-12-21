@@ -119,3 +119,29 @@
     vids.forEach((v) => io.observe(v));
   }
 })();
+
+/* Discreet cookie notice (only essential cookies; choice kept in localStorage) */
+(function () {
+    var root = document.documentElement;
+    var KEY = "jpc-cookies";
+    try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+    var lang = (root.lang || "en").slice(0, 2);
+    var T = {
+      pt: ["Apenas cookies essenciais.", "Privacidade", "Aceitar todos", "/pt/privacy"],
+      de: ["Nur notwendige Cookies.", "Datenschutz", "Alle akzeptieren", "/de/privacy"],
+      en: ["Essential cookies only.", "Privacy", "Accept all", "/privacy"]
+    }[lang] || null;
+    if (!T) T = ["Essential cookies only.", "Privacy", "Accept all", "/privacy"];
+    var box = document.createElement("div");
+    box.className = "cookie-note";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookies");
+    box.innerHTML = '<p>' + T[0] + ' <a href="' + T[3] + '">' + T[1] + '</a></p><button type="button">' + T[2] + '</button>';
+    box.querySelector("button").addEventListener("click", function () {
+      try { localStorage.setItem(KEY, "all:" + new Date().toISOString().slice(0, 10)); } catch (e) {}
+      box.classList.add("is-hidden");
+      setTimeout(function () { box.remove(); }, 400);
+    });
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add("is-in"); });
+})();
