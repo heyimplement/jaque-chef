@@ -146,7 +146,7 @@ function home(L) {
   </div>
 </section>
 
-<section class="section split" aria-labelledby="about-title">
+<section class="section split dark" aria-labelledby="about-title">
   <div class="wrap split-grid">
     <div class="split-media">${img("chef-jaquelina-avental", t("A Chefe Jaquelina de avental verde-escuro", "Chef Jaquelina in a dark green apron"), { sizes: "(min-width: 900px) 40vw, 100vw" })}</div>
     <div class="split-text">

@@ -355,3 +355,13 @@ em { font-style: italic; }
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
 .subnav + .section { padding-top: 0; }
+
+/* Dark band (Verde Noite) to alternate with the Cal sections */
+.section.dark, .section + .section.dark { background: var(--verde); color: var(--cal); padding-block: var(--space); }
+.section.dark + .section { padding-top: var(--space); }
+.dark .eyebrow { color: var(--barro); }
+.dark .muted, .dark .lead, .dark p { color: rgb(251 250 246 / 0.86); }
+.dark .display-m, .dark h2, .dark h3 { color: var(--cal); }
+.dark a { color: var(--cal); }
+.dark a:hover { color: var(--barro); }
+.dark .signature { color: var(--ambar); }
