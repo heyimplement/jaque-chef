@@ -107,7 +107,9 @@ em { font-style: italic; }
 .link-arrow:hover::after { transform: translateX(4px); }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgb(251 250 246 / 0.92); backdrop-filter: saturate(140%) blur(10px); transition: box-shadow .3s; }
+.site-header { position: sticky; top: 0; z-index: 50; transition: box-shadow .3s; }
+/* The blur lives on a pseudo-element: backdrop-filter on the header itself would trap the fixed mobile menu inside the header's box */
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(251 250 246 / 0.92); -webkit-backdrop-filter: saturate(140%) blur(10px); backdrop-filter: saturate(140%) blur(10px); }
 [data-scrolled] .site-header { box-shadow: 0 1px 0 var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 5.6rem; transition: height .3s var(--ease); }
 [data-scrolled] .header-inner { height: 4.4rem; }
@@ -385,3 +387,9 @@ em { font-style: italic; }
 .statement.has-video .display-m { color: var(--cal); }
 .statement.has-video .muted { color: var(--barro); }
 .dark .display-m em, .has-video .display-m em { color: var(--barro); }
+
+/* Fixed WhatsApp button: a small, square tile like the previous site */
+.wa-float { position: fixed; right: max(1.25rem, env(safe-area-inset-right, 0px)); bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 40; display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: 2px; background: var(--barro); color: var(--verde); box-shadow: 0 6px 18px rgb(15 42 30 / 0.14); transition: transform .25s var(--ease), background .25s var(--ease); }
+.wa-float svg { width: 1.6rem; height: 1.6rem; }
+.wa-float:hover, .wa-float:focus-visible { transform: translateY(-3px); background: var(--cal); }
+html.nav-open .wa-float { opacity: 0; visibility: hidden; }

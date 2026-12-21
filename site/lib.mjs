@@ -224,6 +224,7 @@ ${header(L, key)}
 ${body}
 </main>
 ${footer(L)}
+<a class="wa-float" href="${SITE.whatsapp}" rel="noopener" aria-label="${L === "pt" ? "Enviar mensagem à Chefe Jaquelina por WhatsApp" : "Message Chef Jaquelina on WhatsApp"}">${ICON.whatsapp}</a>
 <script src="/js/site.js?v=__BUILD__" defer></script>
 </body>
 </html>
