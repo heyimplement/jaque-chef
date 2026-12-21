@@ -1,6 +1,6 @@
 // Every page of the site, in European Portuguese (pt) and English (en).
 import { SITE, url, tr, img, esc, townList, ctaBand, TOWNS } from "./lib.mjs";
-import { SERVICES, MENUS, SIGNATURES, REVIEWS, GALLERY, FAQ } from "./content.mjs";
+import { SERVICES, MENUS, SIGNATURES, REVIEWS, GALLERY, FAQ, TRAVESSIA } from "./content.mjs";
 import { business, chef, website, services as serviceSchema, webpage } from "./schema.mjs";
 
 const base = (L) => [business(L), chef(L), website()];
@@ -98,6 +98,56 @@ function menuCards(L, { full = false } = {}) {
     </article>`;
 }
 
+function travessia(L) {
+  const t = tr(L);
+  const m = TRAVESSIA[L];
+  return `<section class="section dark travessia" id="travessia" aria-labelledby="travessia-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">${m.eyebrow}</p>
+      <h2 id="travessia-title" class="display-m">${m.title}</h2>
+      <p class="lead">${m.lead}</p>
+    </div>
+    <ol class="course-grid">
+      ${TRAVESSIA.courses.map((c) => {
+        const x = c[L];
+        return `<li class="course">
+        <figure class="course-media">${img(c.img, x.alt, { sizes: "(min-width: 900px) 30vw, 100vw" })}</figure>
+        <p class="eyebrow">${x.course}</p>
+        <h3>${x.name}</h3>
+        <p class="course-sub">${x.sub}</p>
+        <p>${x.text}</p>
+      </li>`;
+      }).join("")}
+    </ol>
+    <p class="center"><a class="btn btn-light" href="${url("contact", L)}">${t("Quero este jantar em minha casa", "I want this dinner at home")}</a></p>
+  </div>
+</section>`;
+}
+
+function travessiaSchema(L) {
+  const m = TRAVESSIA[L];
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": SITE.origin + url("home", L, "travessia"),
+    name: m.name,
+    description: m.lead,
+    inLanguage: L === "pt" ? "pt-PT" : "en",
+    provider: { "@id": SITE.origin + "/#business" },
+    hasMenuSection: TRAVESSIA.courses.map((c) => ({
+      "@type": "MenuSection",
+      name: c[L].course,
+      hasMenuItem: {
+        "@type": "MenuItem",
+        name: `${c[L].name}: ${c[L].sub}`,
+        description: c[L].text,
+        image: SITE.origin + "/img/" + c.img + ".webp",
+      },
+    })),
+  };
+}
+
 /* ------------------------------------------------------------------ HOME */
 function home(L) {
   const t = tr(L);
@@ -127,7 +177,10 @@ function home(L) {
   </div>
 </section>
 
-<section class="statement">
+<section class="statement has-video">
+  <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="/video/maos-da-jaque.webp" aria-hidden="true" tabindex="-1">
+    <source src="/video/maos-da-jaque.mp4" type="video/mp4">
+  </video>
   <div class="wrap narrow center">
     <p class="display-m">${t(
       "Não é um restaurante. É uma chef que vem até à sua mesa, cozinha na sua cozinha, emprata na sua sala de jantar e não deixa nada para trás a não ser a própria noite.",
@@ -198,6 +251,8 @@ function home(L) {
   </div>
 </section>
 
+${travessia(L)}
+
 <section class="section symbol-section" aria-labelledby="symbol-title">
   <div class="wrap split-grid">
     <div class="symbol-art"><img src="/brand/simbolo-verde.svg" alt="${t("O símbolo da Jaque's: uma tampa de panela vista de cima com um J", "The Jaque's symbol: a pot lid seen from above with a J")}" width="320" height="320" loading="lazy"></div>
@@ -242,7 +297,7 @@ ${ctaBand(L)}`;
     title,
     description,
     body,
-    schema: [...base(L), ...serviceSchema(L), webpage(L, "home", title, description)],
+    schema: [...base(L), ...serviceSchema(L), travessiaSchema(L), webpage(L, "home", title, description)],
   };
 }
 

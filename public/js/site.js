@@ -106,3 +106,13 @@
     });
   }
 })();
+
+// Background video: play only while visible; never for reduced motion
+(() => {
+  const v = document.querySelector(".bg-video");
+  if (!v) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); v.removeAttribute("autoplay"); return; }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v);
+  }
+})();

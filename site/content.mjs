@@ -163,7 +163,79 @@ export const REVIEWS = [
   },
 ];
 
+// "Travessia": a three-course dinner with Jaque, photographed in December 2026.
+export const TRAVESSIA = {
+  pt: {
+    name: "Travessia",
+    eyebrow: "Um jantar com a Jaque",
+    title: "Travessia, <em>um jantar em três tempos</em>",
+    lead: "Uma viagem à mesa, do mar do Algarve à mandioca de Angola, com um final doce de frutos vermelhos. Três pratos que contam de onde venho e onde cozinho hoje.",
+  },
+  en: {
+    name: "Travessia (The Crossing)",
+    eyebrow: "A dinner with Jaque",
+    title: "Travessia, <em>a dinner in three courses</em>",
+    lead: "A journey at the table, from the Algarve sea to the cassava of Angola, closing sweetly with red berries. Three plates that tell where I come from and where I cook today.",
+  },
+  courses: [
+    {
+      img: "travessia-entrada",
+      pt: {
+        course: "Entrada",
+        name: "Maré",
+        sub: "Pão de leite, camarão e bisque",
+        text: "Pão de leite acabado de sair do forno, dourado e macio, coroado com camarão envolto num creme delicado, um anel de cebola roxa em pickle e cebolinho. Assenta num bisque de camarão aveludado, para molhar até à última migalha.",
+        alt: "Pão de leite dourado com camarão, cebola roxa em pickle e cebolinho, sobre bisque de camarão numa taça branca",
+      },
+      en: {
+        course: "Starter",
+        name: "Tide",
+        sub: "Milk bread, prawns and bisque",
+        text: "Milk bread straight from the oven, golden and soft, crowned with prawns folded into a delicate cream, a ring of pickled red onion and chives. It rests on a velvety prawn bisque, made for dipping down to the last crumb.",
+        alt: "Golden milk bread topped with prawns, pickled red onion and chives, on prawn bisque in a white bowl",
+      },
+    },
+    {
+      img: "travessia-principal",
+      pt: {
+        course: "Prato principal",
+        name: "Fogo lento",
+        sub: "Costela, puré de mandioca e vinagrete",
+        text: "Costela cozinhada lentamente até se soltar do osso, lacada no seu próprio molho. Ao lado, um puré de mandioca sedoso e amanteigado, vinagrete fresco de tomate e cebola e uma farofa crocante. Conforto de casa, com rigor de cozinha profissional.",
+        alt: "Costela lacada com puré de mandioca, vinagrete de tomate e farofa num prato cinzento",
+      },
+      en: {
+        course: "Main course",
+        name: "Slow fire",
+        sub: "Short rib, cassava purée and vinaigrette",
+        text: "Short rib cooked slowly until it falls from the bone, glazed in its own sauce. Alongside, a silky, buttery cassava purée, a fresh tomato and onion vinaigrette and a crisp farofa. The comfort of home, with the precision of a professional kitchen.",
+        alt: "Glazed short rib with cassava purée, tomato vinaigrette and farofa on a grey plate",
+      },
+    },
+    {
+      img: "travessia-sobremesa",
+      pt: {
+        course: "Sobremesa",
+        name: "Rubi",
+        sub: "Cheesecake de frutos vermelhos",
+        text: "Cheesecake cremoso sobre uma base amanteigada, coberto com um coulis brilhante de frutos vermelhos, framboesas e mirtilos frescos e um véu de açúcar em pó. Uma pincelada de frutos vermelhos no prato fecha a noite.",
+        alt: "Cheesecake com coulis de frutos vermelhos, framboesas e mirtilos frescos, com uma pincelada vermelha no prato",
+      },
+      en: {
+        course: "Dessert",
+        name: "Ruby",
+        sub: "Red berry cheesecake",
+        text: "Creamy cheesecake on a buttery base, topped with a glossy red berry coulis, fresh raspberries and blueberries and a veil of icing sugar. A brushstroke of red berries across the plate closes the evening.",
+        alt: "Cheesecake with red berry coulis, fresh raspberries and blueberries, with a red brushstroke on the plate",
+      },
+    },
+  ],
+};
+
 export const GALLERY = [
+  ["travessia-entrada-2", "Pão de leite com camarão e bisque, visto de perto", "Milk bread with prawns and bisque, seen up close"],
+  ["travessia-principal-2", "Costela lacada com puré de mandioca, vinagrete e farofa", "Glazed short rib with cassava purée, vinaigrette and farofa"],
+  ["travessia-sobremesa-2", "Cheesecake de frutos vermelhos com framboesas e mirtilos", "Red berry cheesecake with raspberries and blueberries"],
   ["menu-octopus", "Polvo grelhado com batatas, molho de pimento vermelho e malagueta fresca", "Grilled octopus with potatoes, red pepper sauce and fresh chilli"],
   ["gallery-22", "Burrata com tomate e focaccia em taças brancas", "Burrata with tomato and focaccia in white bowls"],
   ["gallery-30", "Arroz negro com camarão e robalo, servido à mesa", "Black rice with prawns and sea bass, served at the table"],
@@ -197,6 +269,9 @@ export const GALLERY = [
   ["gallery-27", "Um buffet com saladas, molhos e legumes frescos", "A buffet with salads, dips and fresh vegetables"],
   ["gallery-01", "Um pequeno-almoço com muffins, granola e fruta", "A breakfast with muffins, granola and fruit"],
   ["gallery-28", "Um buffet montado numa villa com réchauds", "A buffet set up in a villa with chafing dishes"],
+  ["travessia-entrada-3", "Pão de leite com camarão, visto de cima", "Milk bread with prawns, seen from above"],
+  ["travessia-principal-3", "Costela com puré de mandioca e vinagrete, a sair para a mesa", "Short rib with cassava purée and vinaigrette, on its way to the table"],
+  ["travessia-sobremesa-3", "Cheesecake de frutos vermelhos, vista de lado", "Red berry cheesecake, side view"],
 ];
 
 export const FAQ = [
