@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jaque-chef",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Where booking requests are delivered, and the sender address on the site's domain.
+    "MAIL_TO": "jaquelinanvula@gmail.com",
+    "MAIL_FROM": "pedidos@jaques-privatechef.com"
+  }
+  // Booking form email (Cloudflare Email Service). Uncomment once jaques-privatechef.com is
+  // onboarded under Compute & AI > Email Service, and MAIL_TO is a verified destination address:
+  // "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["jaquelinanvula@gmail.com"] }]
+}
