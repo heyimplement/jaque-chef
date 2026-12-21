@@ -1,3 +1,4 @@
+import { addDe } from "./i18n.mjs";
 // Content shared by several pages, written in European Portuguese first, then English.
 
 export const SERVICES = [
@@ -336,3 +337,6 @@ export const FAQ = [
     en: ["Do you cook for retreats and companies?", "Yes. I prepare light, balanced menus for yoga and wellness retreats, and dinners, finger food and coffee breaks for companies."],
   },
 ];
+
+// German versions come from the English text (see i18n.mjs).
+[SERVICES, MENUS, SIGNATURES, REVIEWS, TRAVESSIA, FAQ].forEach(addDe);

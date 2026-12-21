@@ -1,5 +1,6 @@
 // Shared helpers, routes and the page layout for the static build.
 import { readFileSync } from "node:fs";
+import { deDeep } from "./i18n.mjs";
 
 export const SITE = {
   origin: "https://jaques-privatechef.com",
@@ -14,9 +15,11 @@ export const SITE = {
   google: "https://www.google.com/search?kgmid=/g/11nvbgtpfy",
 };
 
-export const LOCALES = ["en", "pt"];
-export const HTML_LANG = { en: "en", pt: "pt-PT" };
-export const OG_LOCALE = { en: "en_GB", pt: "pt_PT" };
+export const LOCALES = ["en", "pt", "de"];
+export const HTML_LANG = { en: "en", pt: "pt-PT", de: "de" };
+export const OG_LOCALE = { en: "en_GB", pt: "pt_PT", de: "de_DE" };
+const PREFIX = { en: "/", pt: "/pt/", de: "/de/" };
+export const LANG_LABEL = { en: ["EN", "View in English"], pt: ["PT", "Ver em português"], de: ["DE", "Auf Deutsch ansehen"] };
 
 // Same slugs in both languages, so the current URLs (and their Google rankings) stay as they are.
 export const ROUTES = {
@@ -36,21 +39,21 @@ export const ROUTES = {
 
 export function url(key, L, hash = "") {
   const slug = ROUTES[key];
-  const prefix = L === "pt" ? "/pt/" : "/";
+  const prefix = PREFIX[L];
   return prefix + slug + (hash ? "#" + hash : "");
 }
 
 export function outFile(key, L) {
   const slug = ROUTES[key];
-  const dir = L === "pt" ? "pt/" : "";
+  const dir = PREFIX[L].slice(1);
   return dir + (slug ? slug + ".html" : "index.html");
 }
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Pick the Portuguese or English text.
-export const tr = (L) => (pt, en) => (L === "pt" ? pt : en);
+// Pick the text for the language: Portuguese, English, or German (translated from the English, see i18n.mjs).
+export const tr = (L) => (pt, en) => (L === "pt" ? pt : L === "de" ? deDeep(en) : en);
 
 const IMAGES = JSON.parse(readFileSync(new URL("./images.json", import.meta.url), "utf8"));
 
@@ -113,7 +116,8 @@ function nav(L, current) {
 
 function header(L, key) {
   const t = tr(L);
-  const other = L === "pt" ? "en" : "pt";
+  const others = LOCALES.filter((l) => l !== L);
+  const target = key === "thanks" ? "home" : key;
   return `<a class="skip" href="#main">${t("Saltar para o conteúdo", "Skip to content")}</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -124,7 +128,7 @@ function header(L, key) {
     <nav id="site-nav" class="site-nav" aria-label="${t("Principal", "Main")}">
       <ul>${nav(L, key)}</ul>
       <a class="btn btn-small" href="${url("contact", L)}">${t("Reservar", "Book")}</a>
-      <a class="lang" href="${url(key === "thanks" ? "home" : key, other)}" hreflang="${HTML_LANG[other]}" lang="${HTML_LANG[other]}">${other === "pt" ? "PT" : "EN"}<span class="sr-only"> ${other === "pt" ? "Ver em português" : "View in English"}</span></a>
+      <p class="langs">${others.map((o) => `<a class="lang" href="${url(target, o)}" hreflang="${HTML_LANG[o]}" lang="${HTML_LANG[o]}">${LANG_LABEL[o][0]}<span class="sr-only"> ${LANG_LABEL[o][1]}</span></a>`).join("")}</p>
     </nav>
   </div>
 </header>`;
@@ -206,7 +210,7 @@ ${alternates}
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE.origin + image}">
 <meta property="og:locale" content="${OG_LOCALE[L]}">
-<meta property="og:locale:alternate" content="${OG_LOCALE[L === "pt" ? "en" : "pt"]}">
+${LOCALES.filter((l) => l !== L).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("\n")}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F2A1E">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -225,7 +229,7 @@ ${header(L, key)}
 ${body}
 </main>
 ${footer(L)}
-<a class="wa-float" href="${SITE.whatsapp}" rel="noopener" aria-label="${L === "pt" ? "Enviar mensagem à Chefe Jaquelina por WhatsApp" : "Message Chef Jaquelina on WhatsApp"}">${ICON.whatsapp}</a>
+<a class="wa-float" href="${SITE.whatsapp}" rel="noopener" aria-label="${tr(L)("Enviar mensagem à Chefe Jaquelina por WhatsApp", "Message Chef Jaquelina on WhatsApp")}">${ICON.whatsapp}</a>
 <script src="/js/site.js?v=__BUILD__" defer></script>
 </body>
 </html>

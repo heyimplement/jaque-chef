@@ -45,7 +45,7 @@ async function handleRequest(request, env) {
     ["Convidados / Guests", d.guests],
     ["Onde / Where", d.where || "-"],
     ["Alergias / Dietary", d.diet || "-"],
-    ["Idioma / Language", d.lang === "pt" ? "Português" : "English"],
+    ["Idioma / Language", { pt: "Português", de: "Deutsch (German)" }[d.lang] || "English"],
   ];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${d.message || ""}\n`;
   const html =

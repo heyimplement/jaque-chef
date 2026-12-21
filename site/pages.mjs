@@ -1,5 +1,6 @@
 // Every page of the site, in European Portuguese (pt) and English (en).
-import { SITE, url, tr, img, esc, townList, ctaBand, TOWNS } from "./lib.mjs";
+import { SITE, url, tr, img, esc, townList, ctaBand, TOWNS, HTML_LANG } from "./lib.mjs";
+import { addDe, deOf } from "./i18n.mjs";
 import { SERVICES, MENUS, SIGNATURES, REVIEWS, GALLERY, FAQ, TRAVESSIA } from "./content.mjs";
 import { business, chef, website, services as serviceSchema, webpage } from "./schema.mjs";
 
@@ -93,16 +94,16 @@ function menuCards(L, { full = false } = {}) {
         <p class="eyebrow accent">${m.word}</p>
         <h3>${c.name}</h3>
         <p>${c.text}</p>
-        ${full ? `<p class="eyebrow small-gap">${L === "pt" ? "Pratos que já cozinhei" : "Dishes I have cooked"}</p>` : ""}
+        ${full ? `<p class="eyebrow small-gap">${tr(L)("Pratos que já cozinhei", "Dishes I have cooked")}</p>` : ""}
         <ul class="dish-list">${c.dishes.map((d) => `<li>${d}</li>`).join("")}</ul>
       </div>
     </article>`;
   }).join("") + `<article class="menu-card menu-idea">
       <div class="menu-body">
         <p class="eyebrow accent">MESA</p>
-        <h3>${L === "pt" ? "Tem outra ideia?" : "Something else in mind?"}</h3>
-        <p>${L === "pt" ? "Os cinco menus são um ponto de partida. Um prato, uma cozinha ou uma receita de família: conte-me e, juntos, levamo-lo até à sua mesa." : "The five menus are a starting point. A dish, a cuisine or a family recipe: tell me about it, and together we will put it on your table."}</p>
-        <a class="link-arrow" href="${url("contact", L)}">${L === "pt" ? "Partilhe a sua ideia" : "Tell me your idea"}</a>
+        <h3>${tr(L)("Tem outra ideia?", "Something else in mind?")}</h3>
+        <p>${tr(L)("Os cinco menus são um ponto de partida. Um prato, uma cozinha ou uma receita de família: conte-me e, juntos, levamo-lo até à sua mesa.", "The five menus are a starting point. A dish, a cuisine or a family recipe: tell me about it, and together we will put it on your table.")}</p>
+        <a class="link-arrow" href="${url("contact", L)}">${tr(L)("Partilhe a sua ideia", "Tell me your idea")}</a>
       </div>
     </article>`;
 }
@@ -142,7 +143,7 @@ function travessiaSchema(L) {
     "@id": SITE.origin + url("home", L, "travessia"),
     name: m.name,
     description: m.lead,
-    inLanguage: L === "pt" ? "pt-PT" : "en",
+    inLanguage: HTML_LANG[L],
     provider: { "@id": SITE.origin + "/#business" },
     hasMenuSection: TRAVESSIA.courses.map((c) => ({
       "@type": "MenuSection",
@@ -292,7 +293,7 @@ ${steps(L)}
     </div>
   </div>
   <div class="strip" tabindex="0" aria-label="${t("Fotografias de pratos e mesas", "Photos of dishes and tables")}">
-    ${GALLERY.slice(0, 10).map(([n, pt, en]) => `<figure>${img(n, L === "pt" ? pt : en, { sizes: "(min-width: 900px) 28vw, 70vw" })}</figure>`).join("")}
+    ${GALLERY.slice(0, 10).map(([n, pt, en]) => `<figure>${img(n, tr(L)(pt, en), { sizes: "(min-width: 900px) 28vw, 70vw" })}</figure>`).join("")}
   </div>
 </section>
 
@@ -576,7 +577,7 @@ ${pageHead(L, {
   <div class="wrap">
     <ul class="masonry">
       ${GALLERY.map(([n, pt, en]) => {
-        const alt = L === "pt" ? pt : en;
+        const alt = tr(L)(pt, en);
         return `<li><a href="/img/${n}.webp" data-lightbox aria-label="${esc(alt)}">${img(n, alt, { sizes: "(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw" })}</a></li>`;
       }).join("")}
     </ul>
@@ -594,7 +595,7 @@ ${ctaBand(L)}`;
     "@type": "ImageGallery",
     "@id": SITE.origin + url("gallery", L) + "#gallery",
     name: t("Galeria Jaque's Private Chef", "Jaque's Private Chef gallery"),
-    image: GALLERY.map(([n, pt, en]) => ({ "@type": "ImageObject", contentUrl: SITE.origin + `/img/${n}.webp`, description: L === "pt" ? pt : en })),
+    image: GALLERY.map(([n, pt, en]) => ({ "@type": "ImageObject", contentUrl: SITE.origin + `/img/${n}.webp`, description: tr(L)(pt, en) })),
   };
   return {
     key: "gallery",
@@ -759,6 +760,7 @@ const LOC = {
     },
   },
 };
+addDe(LOC);
 
 function location(L, key) {
   const t = tr(L);

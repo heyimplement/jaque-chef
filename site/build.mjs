@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { LOCALES, HTML_LANG, SITE, ROUTES, url, outFile, layout } from "./lib.mjs";
 import { PAGES, notFound } from "./pages.mjs";
 import { SERVICES, MENUS, FAQ, SIGNATURES } from "./content.mjs";
+import { MISSING } from "./i18n.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -109,7 +110,7 @@ const en = (k) => SITE.origin + url(k, "en");
 const pt = (k) => SITE.origin + url(k, "pt");
 const llms = `# Jaque's Private Chef
 
-> Private chef in the Algarve, Portugal. Chef Jaquelina N'vula, born in Cabinda (Angola) and trained at the Porto School of Hospitality and Tourism, cooks and serves private dinners, brunches, family-style sharing meals, finger food and multi-day villa stays in homes and villas from Lagos to Tavira, for 2 to 20 guests. Mediterranean and contemporary Portuguese cooking with Angolan roots (Afro-Fusion). Brand line: "Comer é terapia." (Eating is therapy). Service in English and Portuguese.
+> Private chef in the Algarve, Portugal. Chef Jaquelina N'vula, born in Cabinda (Angola) and trained at the Porto School of Hospitality and Tourism, cooks and serves private dinners, brunches, family-style sharing meals, finger food and multi-day villa stays in homes and villas from Lagos to Tavira, for 2 to 20 guests. Mediterranean and contemporary Portuguese cooking with Angolan roots (Afro-Fusion). Brand line: "Comer é terapia." (Eating is therapy). Service in English and Portuguese; website also in German.
 
 Key facts:
 - Based in Albufeira; cooks across the Algarve: ${["Lagos", "Portimão", "Ferragudo", "Carvoeiro", "Lagoa", "Albufeira", "Vilamoura", "Quarteira", "Almancil", "Vale do Lobo", "Quinta do Lago", "Loulé", "Faro", "Tavira"].join(", ")}. Elsewhere in Portugal, including Lisbon, on request.
@@ -137,6 +138,13 @@ Key facts:
 - [Serviços e menus](${pt("services")})
 - [Perguntas frequentes e preços](${pt("faq")})
 - [Reservar](${pt("contact")})
+
+## Seiten (Deutsch)
+- [Startseite](${SITE.origin + url("home", "de")})
+- [Über Chefköchin Jaquelina](${SITE.origin + url("about", "de")})
+- [Leistungen und Menüs](${SITE.origin + url("services", "de")})
+- [Fragen und Preise](${SITE.origin + url("faq", "de")})
+- [Buchen](${SITE.origin + url("contact", "de")})
 
 ## Optional
 - [Full text for AI assistants](${SITE.origin}/llms-full.txt)
@@ -182,5 +190,7 @@ write(
   )
 );
 
+writeFileSync(join(root, "site", "de-missing.json"), JSON.stringify([...MISSING], null, 2) + "\n");
+if (MISSING.size) console.warn(`German: ${MISSING.size} strings still in English (site/de-missing.json).`);
 console.log(`Built ${Object.keys(PAGES).length * LOCALES.length} pages into dist/ (build ${BUILD}).`);
 void ROUTES;

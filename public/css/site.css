@@ -145,6 +145,7 @@ em { font-style: italic; }
 .site-nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a:not(.btn) { font-family: var(--sans); font-weight: 300; font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: .4rem 0; border-bottom: 1px solid transparent; }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--ambar); }
+.site-nav .langs { display: flex; gap: 1.1rem; margin: 0; }
 .site-nav .lang { color: var(--ink-soft); }
 .menu-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; padding: 10px; cursor: pointer; color: var(--ink); }
 .menu-toggle span { display: block; height: 1px; background: currentColor; margin: 7px 0; transition: transform .3s var(--ease); }

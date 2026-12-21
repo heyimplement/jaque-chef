@@ -1,4 +1,1 @@
-# The German version is retired: send visitors and search engines to the English page.
-/de /  301
-/de/ /  301
-/de/* /:splat 301
+# German lives under /de/ again, with the same slugs as English and Portuguese.

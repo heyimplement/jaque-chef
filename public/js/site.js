@@ -63,13 +63,15 @@
   /* Request form: sent to /api/request; if email delivery is not available, it opens WhatsApp with the request written out. */
   var form = document.querySelector("form[data-request]");
   if (form) {
-    var pt = form.dataset.lang === "pt";
+    var lang = form.dataset.lang;
+    var pt = lang === "pt"; // the WhatsApp text for Jaquelina is in Portuguese, or in English for EN and DE visitors
     var status = form.querySelector(".form-status");
-    var msg = {
-      sending: pt ? "A enviar…" : "Sending…",
-      invalid: pt ? "Preencha os campos obrigatórios e aceite a política de privacidade." : "Please fill in the required fields and accept the privacy policy.",
-      fallback: pt ? "Não foi possível enviar por email. Vamos abrir o WhatsApp com o seu pedido já escrito." : "The request could not be sent by email. WhatsApp will open with your request written out.",
+    var MSG = {
+      pt: { sending: "A enviar…", invalid: "Preencha os campos obrigatórios e aceite a política de privacidade.", fallback: "Não foi possível enviar por email. Vamos abrir o WhatsApp com o seu pedido já escrito." },
+      en: { sending: "Sending…", invalid: "Please fill in the required fields and accept the privacy policy.", fallback: "The request could not be sent by email. WhatsApp will open with your request written out." },
+      de: { sending: "Wird gesendet…", invalid: "Bitte füllen Sie die Pflichtfelder aus und akzeptieren Sie die Datenschutzerklärung.", fallback: "Die Anfrage konnte nicht per E-Mail gesendet werden. WhatsApp öffnet sich mit Ihrer Anfrage." },
     };
+    var msg = MSG[lang] || MSG.en;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       status.classList.remove("error");
