@@ -319,7 +319,7 @@ function about(L) {
   const body = `
 ${pageHead(L, {
   eyebrow: t("Sobre", "About"),
-  video: "avental-da-jaque",
+  video: "corte-da-jaque",
   title: t("Chefe Jaquelina, chef privada", "Chef Jaquelina, private chef"),
   lead: t(
     "Chef privada no Algarve, nascida em Angola e formada no Porto, a cozinhar em casas e villas por toda a região.",
