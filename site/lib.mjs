@@ -171,6 +171,7 @@ function footer(L) {
     <p>© ${year} Jaque's Private Chef · Algarve, Portugal</p>
     <p><a href="${url("legal", L)}">${t("Informação legal", "Legal notice")}</a> · <a href="${url("privacy", L)}">${t("Privacidade", "Privacy")}</a> · <a href="https://www.livroreclamacoes.pt" rel="noopener">${t("Livro de Reclamações", "Complaints book")}</a></p>
   </div>
+  <p class="wrap made-by">Made by Implement</p>
 </footer>`;
 }
 

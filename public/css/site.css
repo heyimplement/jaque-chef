@@ -419,3 +419,4 @@ html.nav-open .wa-float { opacity: 0; visibility: hidden; }
 .page-head + .section.light, .subnav + .section.light { padding-top: var(--space); }
 .page-head:has(+ .subnav) { margin-bottom: 2.5rem; }
 .subnav:has(+ .light) { margin-bottom: 0; padding-bottom: 2.5rem; }
+.made-by { margin-top: 1.4rem; margin-bottom: 0; text-align: center; font-family: var(--sans); font-weight: 300; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgb(251 250 246 / .35); }
